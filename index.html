@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Editing Assets | Free Assets</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HOME PAGE ═══ -->
+<div id="home-page" class="page active">
+    <div class="home-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">✦ Free For Everyone ✦</div>
+        <h1>FREE          EDITING<br><span class="accent">ASSETS</span></h1>
+        <p>Premium video effects & soundscapes crafted<br>for creators who demand the extraordinary.</p>
+        <button class="btn-explore" onclick="enterStudio()">
+            <span>Explore Studio</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ MAIN PAGE ═══ -->
+<div id="main-page" class="page">
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo">LUMA<span>CRAFT</span></div>
+        <div class="nav-right">
+            <div class="search-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" class="search-bar" id="search" placeholder="Search assets..." oninput="render()">
+            </div>
+            <!-- Admin login button -->
+            <button class="admin-btn" onclick="openAdminPanel()" title="Admin Login">⚙</button>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">LUMECRAFT</div>
+        <div class="sidebar-section">
+            <p class="section-label">LIBRARY</p>
+            <div class="nav-item" id="tab-video" onclick="setType('video')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                Video FX
+            </div>
+            <div class="nav-item" id="tab-sound" onclick="setType('sound')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                Audio FX
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <p class="section-label">CATEGORIES</p>
+            <div id="cat-links"></div>
+        </div>
+        <div class="sidebar-footer">
+            <p>© 2025 Luma Craft Studio</p>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- CONTENT -->
+    <div class="main-content" id="content">
+        <div class="content-header" id="content-header">
+            <h2 id="content-title">Video FX</h2>
+            <span id="content-count" class="count-badge">0 assets</span>
+        </div>
+        <div class="asset-grid" id="asset-grid"></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ ADMIN PANEL ═══ -->
+<div class="modal-overlay" id="admin-modal">
+    <div class="modal admin-login" id="admin-login-box">
+        <button class="modal-close" onclick="closeAdminPanel()">✕</button>
+        <div class="modal-icon">🔐</div>
+        <h3>Admin Access</h3>
+        <p>Enter credentials to manage assets</p>
+        <input type="text" id="admin-user" placeholder="Username" class="modal-input">
+        <input type="password" id="admin-pass" placeholder="Password" class="modal-input">
+        <div id="login-error" class="error-msg"></div>
+        <button class="modal-btn" onclick="adminLogin()">Login</button>
+    </div>
+
+    <div class="modal admin-dashboard" id="admin-dashboard" style="display:none">
+        <button class="modal-close" onclick="closeAdminPanel()">✕</button>
+        <h3>📤 Upload Asset</h3>
+        <div class="upload-form">
+            <input type="text" id="up-name" placeholder="Asset Name" class="modal-input">
+            <select id="up-type" class="modal-input" onchange="updateCatOptions()">
+                <option value="video">Video FX</option>
+                <option value="sound">Audio FX</option>
+            </select>
+            <select id="up-cat" class="modal-input"></select>
+            <div class="file-drop-zone" id="drop-zone" onclick="document.getElementById('up-file').click()">
+                <div class="drop-icon">📁</div>
+                <p id="drop-label">Click or drag file here</p>
+                <p class="drop-sub">MP4, MOV, WAV, MP3 supported</p>
+            </div>
+            <input type="file" id="up-file" accept="video/*,audio/*" style="display:none" onchange="fileSelected(this)">
+            <div id="upload-progress" style="display:none">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <p id="progress-label">Uploading...</p>
+            </div>
+            <div id="upload-error" class="error-msg"></div>
+            <button class="modal-btn" onclick="uploadAsset()">Upload Asset</button>
+        </div>
+        <hr style="border-color:rgba(255,255,255,0.08); margin:25px 0">
+        <h3>🗂 Manage Assets</h3>
+        <div id="manage-list"></div>
+        <button class="logout-btn" onclick="adminLogout()">Logout</button>
+    </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="preview-modal" onclick="closePreview()">
+    <div class="preview-box" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closePreview()">✕</button>
+        <h3 id="preview-title"></h3>
+        <div id="preview-media"></div>
+        <button class="modal-btn" id="preview-dl-btn">⬇ Download Free</button>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
